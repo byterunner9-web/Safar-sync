@@ -1,0 +1,14 @@
+{
+  "connector": "safar-dlq-out",
+  "role": "output",
+  "type": "Apache Kafka",
+  "deploy": "Connectors > + Add Connector > Output > Apache Kafka",
+  "fields": {
+    "Connector name": "safar-dlq-out",
+    "Output Topic": "<prefix>.events-dlq",
+    "Kafka Consumer Group": "<prefix>.safar-dlq",
+    "Message Format": "JSON",
+    "Broker / SASL": "from the team Kafka portal"
+  },
+  "notes": "Dead-Letter Queue sink for malformed/invalid events rejected by safar-enrich."
+}

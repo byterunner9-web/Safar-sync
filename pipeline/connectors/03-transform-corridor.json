@@ -1,0 +1,23 @@
+{
+  "connector": "safar-corridor",
+  "role": "transform",
+  "type": "Custom Transform",
+  "application": {
+    "repository": "this repo",
+    "build_context": "pipeline/transforms/safar_corridor",
+    "dockerfile": "pipeline/transforms/safar_corridor/Dockerfile",
+    "publish_as": "Transform"
+  },
+  "fields": { "Input Topic": "<prefix>.events-enriched", "Output Topic": "<prefix>.route-alerts" },
+  "env": {
+    "KAFKA_BOOTSTRAP_SERVERS": "<broker>:<port>",
+    "KAFKA_SECURITY_PROTOCOL": "SASL_SSL",
+    "KAFKA_SASL_MECHANISM": "SCRAM-SHA-512",
+    "KAFKA_SASL_USERNAME": "<team user>",
+    "KAFKA_SASL_PASSWORD": "<team password>",
+    "INPUT_TOPIC": "<prefix>.events-enriched",
+    "OUTPUT_TOPIC": "<prefix>.route-alerts",
+    "CONSUMER_GROUP": "<prefix>.safar-corridor"
+  },
+  "state": "in-memory; rebuilt from trip_status events after a restart"
+}

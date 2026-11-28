@@ -1,0 +1,19 @@
+{
+  "connector": "safar-sos-callback",
+  "role": "output",
+  "type": "HTTPS",
+  "deploy": "Connectors > + Add Connector > Output > HTTPS",
+  "fields": {
+    "Connector name": "safar-sos-callback",
+    "HTTPS URL": "https://<your-api-host>/api/pipeline/callback",
+    "Input Topic": "<prefix>.sos-alerts",
+    "Kafka Consumer Group": "<prefix>.safar-sos-api",
+    "Method": "POST",
+    "Content-Type": "application/json",
+    "Headers": {
+      "X-Pipeline-Secret": "<same as PIPELINE_CALLBACK_SECRET in backend .env>"
+    }
+  },
+  "accepted_body": "a single sos_alert object, or { \"events\": [ ... ] }",
+  "notes": "Delivers P1/P2 SOS alerts from <prefix>.sos-alerts immediately to the FastAPI backend."
+}

@@ -1,0 +1,19 @@
+{
+  "connector": "safar-api-callback",
+  "role": "output",
+  "type": "HTTPS",
+  "deploy": "Connectors > + Add Connector > Output > HTTPS",
+  "fields": {
+    "Connector name": "safar-api-callback",
+    "HTTPS URL": "https://<your-api-host>/api/pipeline/callback",
+    "Input Topic": "<prefix>.route-alerts",
+    "Kafka Consumer Group": "<prefix>.safar-api",
+    "Method": "POST",
+    "Content-Type": "application/json",
+    "Headers": {
+      "X-Pipeline-Secret": "<same as PIPELINE_CALLBACK_SECRET in backend .env>"
+    }
+  },
+  "accepted_body": "a single event object, or { \"events\": [ ... ] }",
+  "notes": "The URL must be public HTTPS. localhost is not reachable from the cluster."
+}

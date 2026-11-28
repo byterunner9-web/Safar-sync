@@ -1,0 +1,23 @@
+{
+  "connector": "safar-enrich",
+  "role": "transform",
+  "type": "Custom Transform",
+  "application": {
+    "repository": "this repo",
+    "build_context": "pipeline/transforms/safar_enrich",
+    "dockerfile": "pipeline/transforms/safar_enrich/Dockerfile",
+    "publish_as": "Transform"
+  },
+  "fields": { "Input Topic": "<prefix>.events-raw", "Output Topic": "<prefix>.events-enriched" },
+  "env": {
+    "KAFKA_BOOTSTRAP_SERVERS": "<broker>:<port>",
+    "KAFKA_SECURITY_PROTOCOL": "SASL_SSL",
+    "KAFKA_SASL_MECHANISM": "SCRAM-SHA-512",
+    "KAFKA_SASL_USERNAME": "<team user>",
+    "KAFKA_SASL_PASSWORD": "<team password>",
+    "INPUT_TOPIC": "<prefix>.events-raw",
+    "OUTPUT_TOPIC": "<prefix>.events-enriched",
+    "DLQ_TOPIC": "<prefix>.events-dlq",
+    "CONSUMER_GROUP": "<prefix>.safar-enrich"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "connector": "safar-kafka-in",
+  "role": "input",
+  "type": "Apache Kafka",
+  "deploy": "Connectors > + Add Connector > Input > Apache Kafka",
+  "fields": {
+    "Connector name": "safar-kafka-in",
+    "Input Topic": "<prefix>.events-raw",
+    "Kafka Consumer Group": "<prefix>.safar-ingest",
+    "Message Format": "JSON",
+    "Broker / SASL": "from the team Kafka portal"
+  },
+  "notes": "Replace <prefix> with the hackathon team prefix. Nothing outside the prefix is permitted by the ACL."
+}

@@ -1,0 +1,26 @@
+{
+  "connector": "safar-sos",
+  "role": "transform",
+  "type": "Custom Transform",
+  "application": {
+    "repository": "this repo",
+    "build_context": "pipeline/transforms/safar_sos",
+    "dockerfile": "pipeline/transforms/safar_sos/Dockerfile",
+    "publish_as": "Transform"
+  },
+  "fields": {
+    "Input Topic": "<prefix>.events-enriched",
+    "Output Topic": "<prefix>.sos-alerts"
+  },
+  "env": {
+    "KAFKA_BOOTSTRAP_SERVERS": "<broker>:<port>",
+    "KAFKA_SECURITY_PROTOCOL": "SASL_SSL",
+    "KAFKA_SASL_MECHANISM": "SCRAM-SHA-512",
+    "KAFKA_SASL_USERNAME": "<team user>",
+    "KAFKA_SASL_PASSWORD": "<team password>",
+    "INPUT_TOPIC": "<prefix>.events-enriched",
+    "OUTPUT_TOPIC": "<prefix>.sos-alerts",
+    "CONSUMER_GROUP": "<prefix>.safar-sos"
+  },
+  "notes": "Fast-tracks breakdown and critical-severity events without waiting for corridor windowing."
+}
