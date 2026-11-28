@@ -1,0 +1,30 @@
+# Optional local infrastructure, for teammates without cluster credentials.
+# Not required for the demo: PIPELINE_MODE=local needs neither Kafka nor Postgres.
+# NOTE: this VM has no Docker daemon, so this file was NOT executed here.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: safar
+      POSTGRES_PASSWORD: safar
+      POSTGRES_DB: safar
+    ports: ["5432:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U safar"]
+      interval: 5s
+      retries: 10
+
+  kafka:
+    image: redpandadata/redpanda:v24.2.7
+    command:
+      - redpanda start
+      - --overprovisioned
+      - --smp 1
+      - --memory 1G
+      - --kafka-addr PLAINTEXT://0.0.0.0:9092
+      - --advertise-kafka-addr PLAINTEXT://kafka:9092
+    ports: ["9092:9092"]
+
+volumes:
+  pgdata:
