@@ -1,12 +1,12 @@
-# SAFAR SYNC API image.
-#
-# Build from the REPOSITORY ROOT, not from backend/, because the app imports the
-# two transform modules that Condense also containerises:
-#
-#     docker build -t safar-api .
-#     docker run -p 8000:8000 --env-file backend/.env safar-api
-#
-# Render / Railway / Fly all accept this file as-is.
+# SAFAR SYNC full-stack image (React frontend + FastAPI backend + transforms).
+# Build from the REPOSITORY ROOT; Render / Railway / Fly accept this as-is.
+
+FROM node:22-alpine AS frontend-build
+WORKDIR /web
+COPY frontend/package*.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN npm run build
 
 FROM python:3.12-slim
 
@@ -20,9 +20,10 @@ WORKDIR /app
 COPY backend/requirements.txt backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 
-# Both trees: the API and the transforms it runs in local mode.
+# Backend, transforms (for local mode fallback), and built frontend assets.
 COPY backend/ backend/
 COPY pipeline/ pipeline/
+COPY --from=frontend-build /web/dist frontend/dist
 
 WORKDIR /app/backend
 
